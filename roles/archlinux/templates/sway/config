@@ -162,4 +162,4 @@ bar {
 # Set the wallpaper
 output * bg /home/{{ archlinux_username }}/.wallpaper fit #000000
 
-include @sysconfdir@/sway/config.d/*
+include /etc/sway/config.d/*
