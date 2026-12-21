@@ -1,0 +1,26 @@
+# https://ghostty.org/docs/config/reference
+# Equivalent of kitty.conf. Ghostty has no equivalent of kitty's
+# window_border_width, url_style, cursor_blink_interval, or mouse_hide_wait.
+font-family = Inconsolata
+font-size = {{ archlinux_terminal_font_size }}
+
+# Visual tweaks
+bell-features = no-audio
+
+# Cursor tweaks
+cursor-style-blink = true
+
+# Mouse tweaks
+mouse-hide-while-typing = true
+
+# Infinite scrollback. The line limit is unlimited by default.
+scrollback-limit-bytes = unlimited
+
+# Keyboard shortcuts
+keybind = clear
+
+keybind = ctrl+shift+c=copy_to_clipboard
+keybind = ctrl+v=paste_from_clipboard
+
+window-inherit-working-directory = true
+keybind = super+enter=new_window
