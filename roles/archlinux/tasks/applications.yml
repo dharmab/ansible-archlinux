@@ -3,8 +3,8 @@
   community.general.pacman:
     name:
       - aria2
-      - bcc-tools
-      - bind-tools
+      - bcc-libbpf-tools
+      - bind
       - curl
       - gvfs
       - htop
@@ -31,9 +31,9 @@
   community.general.pacman:
     name:
       - firefox
-      - hunspell-en_US # Firefox spellcheck
+      - hunspell-en_us # Firefox spellcheck
       - evince
       - mpv
-      - pcmanfm-gtk3
+      - pcmanfm
       - viewnior
   become: true

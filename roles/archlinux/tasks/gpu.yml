@@ -16,22 +16,18 @@
   community.general.pacman:
     name:
       - mesa
-      - libva-mesa-driver # Video decoding acceleration (VA-API)
-      - mesa-vdpau # Video decoding acceleration (VDPAU)
   become: true
 
 - name: Install AMD display drivers
   community.general.pacman:
     name:
-      - xf86-video-amdgpu
-      - vulkan-radeon # Vulkan
+      - vulkan-radeon
   when: not display_controllers.results[0].failed
   become: true
 
 - name: Install Intel display drivers
   community.general.pacman:
     name:
-      - xf86-video-intel
       # VA-API support varies by generation, so we'll install all of the
       # applicable packages and hope one works
       - intel-media-driver
@@ -45,6 +41,6 @@
 - name: Install Nvidia display drivers
   community.general.pacman:
     name:
-      - nvidia
+      - nvidia-open
   when: not display_controllers.results[2].failed
   become: true

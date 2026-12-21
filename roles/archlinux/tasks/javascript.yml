@@ -1,0 +1,6 @@
+---
+- name: Install JavaScript development tools
+  community.general.pacman:
+    name:
+      - bun
+  become: true

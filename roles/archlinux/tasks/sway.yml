@@ -7,11 +7,16 @@
       - swaylock
       - swaybg
       - wmenu
+      - dmenu # Provides dmenu_path, used by the wmenu key binding
+      - i3status
       - cliphist
+      - grim
+      - wlr-randr
+      - xdg-desktop-portal-wlr
       - xorg-xwayland
   become: true
 
-- name: Create swat configuration directory
+- name: Create sway configuration directory
   ansible.builtin.file:
     name: /home/{{ archlinux_username }}/.config/sway
     state: directory
@@ -24,6 +29,24 @@
   ansible.builtin.template:
     src: sway/config
     dest: /home/{{ archlinux_username }}/.config/sway/config
+    owner: "{{ archlinux_username }}"
+    group: users
+    mode: "0644"
+  become: true
+
+- name: Create i3status configuration directory
+  ansible.builtin.file:
+    name: /home/{{ archlinux_username }}/.config/i3status
+    state: directory
+    owner: "{{ archlinux_username }}"
+    group: users
+    mode: "0755"
+  become: true
+
+- name: Configure i3status
+  ansible.builtin.template:
+    src: i3status/config
+    dest: /home/{{ archlinux_username }}/.config/i3status/config
     owner: "{{ archlinux_username }}"
     group: users
     mode: "0644"
