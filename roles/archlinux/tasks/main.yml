@@ -18,8 +18,6 @@
   ansible.builtin.import_tasks: time.yml
 - name: Install graphics drivers and APIs
   ansible.builtin.import_tasks: gpu.yml
-- name: Install Docker
-  ansible.builtin.import_tasks: docker.yml
 - name: Configure regular user
   ansible.builtin.import_tasks: user.yml
 - name: Install manpages
@@ -32,12 +30,8 @@
   ansible.builtin.import_tasks: gui.yml
 - name: Install and configure audio
   ansible.builtin.import_tasks: audio.yml
-- name: Install and configure i3wm
-  ansible.builtin.import_tasks: i3.yml
 - name: Install and configure sway
   ansible.builtin.import_tasks: sway.yml
-- name: Configure desktop wallpaper
-  ansible.builtin.import_tasks: wallpaper.yml
 - name: Install and configure terminal emulator
   ansible.builtin.import_tasks: kitty.yml
 - name: Install various applications
@@ -46,6 +40,8 @@
   ansible.builtin.import_tasks: c-family.yml
 - name: Install Go development tools
   ansible.builtin.import_tasks: golang.yml
+- name: Install JavaScript development tools
+  ansible.builtin.import_tasks: javascript.yml
 - name: Install Python development tools
   ansible.builtin.import_tasks: python.yml
 - name: Install Rust development tools

@@ -27,20 +27,7 @@
   with_items:
     - bashrc
     - bash_profile
-    - xinitrc
     - direnvrc
-  become: true
-  become_user: "{{ archlinux_username }}"
-
-- name: Template dotfiles
-  ansible.builtin.template:
-    src: "{{ item }}"
-    dest: /home/{{ archlinux_username }}/.{{ item }}
-    owner: "{{ archlinux_username }}"
-    group: users
-    mode: "0600"
-  with_items:
-    - Xresources
   become: true
   become_user: "{{ archlinux_username }}"
 

@@ -15,7 +15,7 @@ set $gnome-schema org.gnome.desktop.interface
 exec_always {
     gsettings set $gnome-schema gtk-theme 'Pop-dark'
     gsettings set $gnome-schema icon-theme 'Pop'
-    gsettings set $gnome-schema cursor-theme 'Capitaine Cursors - White'
+    gsettings set $gnome-schema cursor-theme 'Premium'
     gsettings set $gnome-schema font-name 'Droid Sans 12'
 }
 
@@ -111,9 +111,7 @@ bindsym $mod+Shift+9 move container to workspace 9
 bindsym $mod+Shift+0 move container to workspace 10
 
 # reload the configuration file
-bindsym $mod+Shift+c reload
-# restart i3 inplace (preserves your layout/session, can be used to upgrade i3)
-bindsym $mod+Shift+r restart
+bindsym $mod+Shift+r reload
 # exit sway (logs you out of your Wayland session)
 bindsym $mod+Shift+e exec swaynag -t warning -m 'You pressed the exit shortcut. Do you really want to exit sway? This will end your Wayland session.' -B 'Yes, exit sway' 'swaymsg exit'
 
@@ -151,14 +149,14 @@ bindsym $mod+r mode "resize"
 # Lock the computer with a black screen
 bindsym $mod+b exec "swaylock -c 000000"
 
-# Start i3bar to display a workspace bar (plus the system information i3status
-# finds out, if available)
+# Start swaybar to display a workspace bar and the system information from
+# i3status
 bar {
     mode hide
     colors {
         active_workspace #333333 #222222 #ffffff
     }
-    status_command i3status --config ~/.i3/i3status
+    status_command i3status
 }
 
 # Set the wallpaper
