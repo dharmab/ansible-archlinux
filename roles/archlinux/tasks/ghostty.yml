@@ -1,0 +1,23 @@
+---
+- name: Install ghostty
+  community.general.pacman:
+    name: ghostty
+  become: true
+
+- name: Create ghostty configuration directory
+  ansible.builtin.file:
+    dest: /home/{{ archlinux_username }}/.config/ghostty
+    state: directory
+    owner: "{{ archlinux_username }}"
+    group: users
+    mode: "0755"
+  become: true
+
+- name: Configure ghostty
+  ansible.builtin.template:
+    src: config.ghostty
+    dest: /home/{{ archlinux_username }}/.config/ghostty/config.ghostty
+    owner: "{{ archlinux_username }}"
+    group: users
+    mode: "0644"
+  become: true

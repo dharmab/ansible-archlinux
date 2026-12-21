@@ -32,8 +32,10 @@
   ansible.builtin.import_tasks: audio.yml
 - name: Install and configure sway
   ansible.builtin.import_tasks: sway.yml
-- name: Install and configure terminal emulator
+- name: Install and configure kitty
   ansible.builtin.import_tasks: kitty.yml
+- name: Install and configure ghostty
+  ansible.builtin.import_tasks: ghostty.yml
 - name: Install various applications
   ansible.builtin.import_tasks: applications.yml
 - name: Install C-family development tools
