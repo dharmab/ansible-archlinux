@@ -15,13 +15,13 @@
 - name: Install mesa (OpenGL implementation)
   community.general.pacman:
     name:
-      - mesa # Includes the VA-API video decoding drivers
+      - mesa
   become: true
 
 - name: Install AMD display drivers
   community.general.pacman:
     name:
-      - vulkan-radeon # Vulkan
+      - vulkan-radeon
   when: not display_controllers.results[0].failed
   become: true
 
