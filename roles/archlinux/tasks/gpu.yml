@@ -8,7 +8,7 @@
     - amd
     - intel
     - nvidia
-  register: display_controllers
+  register: archlinux_display_controllers
   ignore_errors: true # noqa ignore-errors
   changed_when: false
 
@@ -22,7 +22,7 @@
   community.general.pacman:
     name:
       - vulkan-radeon
-  when: not display_controllers.results[0].failed
+  when: not archlinux_display_controllers.results[0].failed
   become: true
 
 - name: Install Intel display drivers
@@ -35,12 +35,12 @@
       # Intel doesn't support VDPAU natively, so install a VDPAU to VA-API
       # translation layer
       - libvdpau-va-gl
-  when: not display_controllers.results[1].failed
+  when: not archlinux_display_controllers.results[1].failed
   become: true
 
 - name: Install Nvidia display drivers
   community.general.pacman:
     name:
       - nvidia-open
-  when: not display_controllers.results[2].failed
+  when: not archlinux_display_controllers.results[2].failed
   become: true
